@@ -1,0 +1,8 @@
+{
+  "appId": "com.typeforge.app",
+  "appName": "Type Forge",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}
