@@ -57,6 +57,12 @@ jobs:
         if: failure() && hashFiles('gradle-build.log') != ''
         shell: bash
         run: |
+          DETAILS="$(grep -E -A 2 -B 1 'What went wrong:|\* What went wrong:|Caused by:|Could not|Execution failed|error:' gradle-build.log | tail -n 12 | tr '\n' ' ')"
+          if [[ -z "$DETAILS" ]]; then DETAILS="$(tail -n 5 gradle-build.log | tr '\n' ' ')"; fi
+          DETAILS="${DETAILS//'%'/'%25'}"
+          DETAILS="${DETAILS//$'\r'/'%0D'}"
+          DETAILS="${DETAILS//$'\n'/'%0A'}"
+          echo "::error title=Android Gradle failure::$DETAILS"
           {
             echo '### Android Gradle failure details'
             echo '```text'
