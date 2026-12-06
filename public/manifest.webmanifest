@@ -1,0 +1,10 @@
+{
+  "name": "Type Forge — Typography Studio",
+  "short_name": "Type Forge",
+  "description": "An offline-first studio for shaping type.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#151614",
+  "theme_color": "#151614",
+  "icons": [{ "src": "/typeforge-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
